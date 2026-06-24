@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mariam!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a0f 0%, #2d1b2a 30%, #4a1c3d 60%, #1a0a0f 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Falling particles container */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            top: -50px;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Welcome Screen */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a0a0f 0%, #2d1b2a 40%, #ff69b4 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        #welcome-screen.hidden {
+            opacity: 0;
+            transform: scale(1.2);
+            pointer-events: none;
+        }
+
+        .welcome-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #ffb6c1;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.8), 0 0 60px rgba(255, 20, 147, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        .welcome-subtext {
+            font-size: 1.3rem;
+            color: #ffc0cb;
+            letter-spacing: 3px;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .enter-btn {
+            margin-top: 40px;
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 1s both;
+            letter-spacing: 2px;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 35px rgba(255, 20, 147, 0.6);
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 30px rgba(255, 105, 180, 0.8), 0 0 60px rgba(255, 20, 147, 0.5); }
+            to { text-shadow: 0 0 50px rgba(255, 105, 180, 1), 0 0 100px rgba(255, 20, 147, 0.8); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Main Content */
+        #main-content {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        #main-content.visible {
+            display: flex;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #ffb6c1;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Envelope */
+        .envelope-container {
+            perspective: 1000px;
+            margin-bottom: 40px;
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            cursor: pointer;
+        }
+
+        .envelope:hover {
+            transform: scale(1.02);
+        }
+
+        .envelope.open {
+            transform: rotateX(0deg);
+        }
+
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff1493, #c71585);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.3);
+            z-index: 2;
+        }
+
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 110px solid rgba(0,0,0,0.1);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(135deg, #ff69b4, #db7093);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 4;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-back-flap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(135deg, #c71585, #8b0a50);
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            z-index: 1;
+        }
+
+        .envelope-left-flap {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(135deg, #db7093, #c71585);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            z-index: 2;
+        }
+
+        .envelope-right-flap {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(135deg, #db7093, #c71585);
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+            z-index: 2;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ff1493, #c71585);
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .wax-seal::after {
+            content: '♥';
+            font-size: 24px;
+            color: #ffb6c1;
+        }
+
+        .envelope:hover .wax-seal {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5);
+        }
+
+        .open-btn {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 30px;
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.3);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .open-btn:hover {
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.5);
+        }
+
+        /* Letter */
+        .letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 180px;
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            border-radius: 8px;
+            padding: 20px;
+            z-index: 3;
+            opacity: 0;
+            transition: all 0.8s ease 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope.open .letter {
+            opacity: 1;
+            transform: translate(-50%, -120%);
+            z-index: 10;
+        }
+
+        .letter-preview {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #c71585;
+            text-align: center;
+        }
+
+        /* Full Message Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2d1b2a, #1a0a0f);
+            border: 2px solid #ff69b4;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 105, 180, 0.3);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #ff69b4;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-message {
+            font-size: 1.1rem;
+            color: #ffc0cb;
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #ff69b4;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #ff69b4;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .heart-decoration {
+            text-align: center;
+            font-size: 2rem;
+            margin: 10px 0;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .creator-tag {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 192, 203, 0.6);
+            z-index: 50;
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff69b4;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .welcome-text { font-size: 3.5rem; }
+            .title { font-size: 2.5rem; }
+            .envelope { width: 280px; height: 190px; }
+            .modal-content { padding: 25px; }
+            .modal-header { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling Particles -->
+    <div id="particles"></div>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <div class="welcome-text">Welcome, Mariam</div>
+        <div class="welcome-subtext">A special surprise awaits you...</div>
+        <button class="enter-btn" onclick="enterSite()">Enter ✨</button>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <div class="title">Happy Birthday</div>
+
+        <div class="envelope-container">
+            <div class="envelope" id="envelope" onclick="toggleEnvelope()">
+                <div class="envelope-back-flap"></div>
+                <div class="envelope-left-flap"></div>
+                <div class="envelope-right-flap"></div>
+                <div class="envelope-body"></div>
+                <div class="envelope-flap"></div>
+                <div class="wax-seal"></div>
+                <div class="letter">
+                    <div class="letter-preview">Click to Read<br>♥</div>
+                </div>
+                <button class="open-btn" onclick="event.stopPropagation(); toggleEnvelope()">Open</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="heart-decoration">🌸 ♥ 🌸</div>
+            <div class="modal-header">Happy Birthday, Mariam</div>
+            <div class="modal-message">
+                for The best, kindest, and most beautiful girl in the world happy Birthday <br><br>
+                and Anyone who sees anything different about this is disabled <br><br>
+                 I'm truly proud to know someone as wonderful as you ya gzmh <br><br>
+                I wish you a future full of achievements,unforgettable moments <br><br>
+                sorry that the message was short and not the best <br><br>
+                I hope you're always happy,<br>
+                not like a crow — ya crow ya zbala 🦉
+            </div>
+            <div class="heart-decoration">♥ 🌸 ♥</div>
+            <div class="modal-signature">Created by Mohamad 👨🏿‍🦳</div>
+        </div>
+    </div>
+
+    <div class="creator-tag">Created by Mohamad</div>
+
+    <script>
+        // Particle System
+        const particles = document.getElementById('particles');
+        const symbols = ['🌸', '♥', '🌺', '💗', '💖', '🌷', '💕', '✨'];
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particles.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 12000);
+        }
+
+        // Create particles continuously
+        setInterval(createParticle, 400);
+        // Initial burst
+        for(let i = 0; i < 15; i++) setTimeout(createParticle, i * 200);
+
+        // Welcome Screen
+        function enterSite() {
+            const welcome = document.getElementById('welcome-screen');
+            const main = document.getElementById('main-content');
+
+            welcome.classList.add('hidden');
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                main.classList.add('visible');
+            }, 1500);
+        }
+
+        // Envelope
+        let isOpen = false;
+        function toggleEnvelope() {
+            const envelope = document.getElementById('envelope');
+            isOpen = !isOpen;
+
+            if (isOpen) {
+                envelope.classList.add('open');
+                setTimeout(() => {
+                    document.getElementById('modal').classList.add('active');
+                }, 800);
+            } else {
+                envelope.classList.remove('open');
+                document.getElementById('modal').classList.remove('active');
+            }
+        }
+
+        // Modal
+        function closeModal(e) {
+            if (!e || e.target.id === 'modal') {
+                document.getElementById('modal').classList.remove('active');
+                // Close envelope too
+                setTimeout(() => {
+                    document.getElementById('envelope').classList.remove('open');
+                    isOpen = false;
+                }, 300);
+            }
+        }
+
+        // Add sparkles randomly
+        function addSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+        setInterval(addSparkle, 800);
+    </script>
+</body>
+</html>
